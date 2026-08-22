@@ -1,0 +1,15 @@
+services:
+  filebrowser:
+    # P0 corregido (auditoría 2026-08): antes corría como root con /:/srv
+    # (sistema completo expuesto). Ahora usuario sin privilegios y directorio
+    # dedicado ./data. Para servir más rutas añade mounts puntuales.
+    container_name: file-browser
+    image: filebrowser/filebrowser:v2.63.23
+    user: "1000:1000"
+    ports:
+      - "8147:80" # Endurecimiento opcional: "127.0.0.1:8147:80" + proxy HTTPS (Caddy)
+    volumes:
+      - ./data:/srv          # archivos gestionados
+      - ./database:/database # base de datos interna
+      - ./settings.json:/config/settings.json
+    restart: unless-stopped
