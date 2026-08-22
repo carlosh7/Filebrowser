@@ -15,3 +15,7 @@ Compose con `filebrowser/filebrowser:latest` en :8147.
 Montar solo directorios necesarios (ej. `./data:/srv`) y correr con usuario no-root, o al menos restringir el bind a `127.0.0.1:8147:80`.
 
 *Generada por la auditoría integral ago-2026.*
+
+## Ejecución ago-2026
+✅ **P0 resuelto y testeado en runtime**: compose reescrito (`./data:/srv`, `user: 1000:1000`), compose.yaml vulnerable duplicado eliminado, pin `v2.63.23`. Verificado: contenedor healthy, uid=1000, login 200, admin/admin rechazado (password aleatorio por diseño).
+
